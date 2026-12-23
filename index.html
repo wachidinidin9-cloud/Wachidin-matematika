@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Pembelajaran Matematika Kelas IX - SMPN 2 Brebes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #0A192F;
+      --navy-main: #0F2942;
+      --navy-light: #1E3A5F;
+      --sky-main: #38BDF8;
+      --sky-bright: #0EA5E9;
+      --sky-soft: #E0F2FE;
+      --sky-bg: #F0F9FF;
+      --white: #FFFFFF;
+      --text-dark: #1E293B;
+      --text-muted: #475569;
+      --shadow-sm: 0 4px 6px -1px rgba(15, 41, 66, 0.08);
+      --shadow-md: 0 12px 28px -5px rgba(15, 41, 66, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--sky-bg);
+      color: var(--text-dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Decorative Math Background Pattern */
+    .math-bg-pattern {
+      background-image: 
+        radial-gradient(rgba(56, 189, 248, 0.18) 1.5px, transparent 1.5px),
+        linear-gradient(to right, rgba(15, 41, 66, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 41, 66, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px, 56px 56px, 56px 56px;
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-main) 100%);
+      color: var(--white);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--sky-main);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--white);
+      padding: 3px;
+      object-fit: contain;
+      border: 2px solid var(--sky-main);
+      box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      color: var(--sky-main);
+      font-weight: 600;
+      display: block;
+    }
+
+    .nav-badge {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--sky-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-main) 55%, #0369A1 100%);
+      color: var(--white);
+      padding: 60px 5% 85px;
+      overflow: hidden;
+    }
+
+    /* Floating Math Symbols */
+    .math-symbol {
+      position: absolute;
+      color: rgba(186, 230, 253, 0.12);
+      font-weight: 800;
+      user-select: none;
+      pointer-events: none;
+      font-family: Georgia, serif;
+      animation: float 7s ease-in-out infinite;
+    }
+    .sym-1 { font-size: 6rem; top: 8%; left: 3%; animation-delay: 0s; }
+    .sym-2 { font-size: 4.5rem; bottom: 18%; left: 42%; animation-delay: 1.5s; }
+    .sym-3 { font-size: 5.5rem; top: 12%; right: 6%; animation-delay: 3s; }
+    .sym-4 { font-size: 3.5rem; bottom: 15%; right: 12%; animation-delay: 2s; }
+    .sym-5 { font-size: 2.8rem; top: 50%; left: 10%; animation-delay: 4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(6deg); }
+    }
+
+    .hero-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--sky-soft);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      color: var(--sky-main);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: #E2E8F0;
+      margin-bottom: 26px;
+      max-width: 580px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .stat-chip strong {
+      color: var(--sky-main);
+      margin-right: 4px;
+    }
+
+    /* Teacher Profile Card in Hero */
+    .teacher-card {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--navy-dark);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border-top: 5px solid var(--sky-main);
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .teacher-photo-wrap {
+      width: 155px;
+      height: 155px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--sky-main), var(--navy-main));
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+    }
+
+    .teacher-photo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 3px solid var(--white);
+      background-color: var(--sky-soft);
+    }
+
+    .teacher-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-main);
+      margin-bottom: 4px;
+    }
+
+    .teacher-role {
+      font-size: 0.9rem;
+      color: var(--sky-bright);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .teacher-school {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--sky-bg);
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-block;
+      font-weight: 600;
+    }
+
+    /* Wave Divider */
+    .wave-divider {
+      margin-top: -50px;
+      position: relative;
+      z-index: 3;
+      line-height: 0;
+    }
+    .wave-divider svg {
+      width: 100%;
+      height: 55px;
+      display: block;
+    }
+
+    /* Main Content Container */
+    .main-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 5% 60px;
+    }
+
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--sky-soft);
+      color: var(--navy-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(14, 165, 233, 0.25);
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--navy-main);
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Welcome Card */
+    .welcome-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border-left: 6px solid var(--sky-bright);
+      margin-bottom: 48px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .welcome-icon-box {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--sky-soft), #BAE6FD);
+      color: var(--navy-main);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .welcome-box h3 {
+      color: var(--navy-main);
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .welcome-box p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+
+    .welcome-quote {
+      background: var(--sky-bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-style: italic;
+      color: var(--navy-light);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px dashed var(--sky-main);
+    }
+
+    /* Steps Grid (Tata Cara Penggunaan) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin-bottom: 48px;
+    }
+
+    .step-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #E2E8F0;
+      border-top: 4px solid var(--navy-main);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+    }
+
+    .step-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-top-color: var(--sky-bright);
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--navy-main), var(--sky-bright));
+      color: var(--white);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .step-card h4 {
+      color: var(--navy-main);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Formula Strip */
+    .formula-strip {
+      background: linear-gradient(135deg, var(--navy-main) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      border: 2px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .formula-item {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 14px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .formula-math {
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sky-main);
+      margin-bottom: 4px;
+    }
+
+    .formula-label {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--navy-dark);
+      color: #CBD5E1;
+      text-align: center;
+      padding: 26px 5%;
+      border-top: 3px solid var(--sky-main);
+      font-size: 0.88rem;
+    }
+
+    .footer strong {
+      color: var(--sky-main);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 860px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-desc {
+        margin: 0 auto 24px;
+      }
+      .hero-stats {
+        justify-content: center;
+      }
+      .hero-title {
+        font-size: 2rem;
+      }
+      .welcome-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .navbar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+      .brand {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .hero-title {
+        font-size: 1.65rem;
+      }
+      .nav-badge {
+        font-size: 0.74rem;
+      }
+    }
+  </style>
+</head>
+<body class="math-bg-pattern">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="brand">
+      <img 
+        src="https://drive.google.com/thumbnail?id=18uBfosmR5Krv5VmY8u43Jjh9EVOFNHWY&sz=w500" 
+        alt="Logo SMP Negeri 2 Brebes" 
+        class="brand-logo"
+        onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=18uBfosmR5Krv5VmY8u43Jjh9EVOFNHWY';"
+      >
+      <div class="brand-text">
+        <h1>SMP NEGERI 2 BREBES</h1>
+        <span>Media Pembelajaran Matematika Kelas IX</span>
+      </div>
+    </div>
+    <div class="nav-badge">π • ∑ • √x • Δ • Portal Siswa</div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="math-symbol sym-1">∑</div>
+    <div class="math-symbol sym-2">π</div>
+    <div class="math-symbol sym-3">√x</div>
+    <div class="math-symbol sym-4">Δ</div>
+    <div class="math-symbol sym-5">∞</div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-pill">✨ Selamat Datang di Kelas Digital</div>
+        <h2 class="hero-title">
+          Belajar <span>Matematika Kelas IX</span> Lebih Mudah, Interaktif & Menyenangkan
+        </h2>
+        <p class="hero-desc">
+          Portal resmi media pembelajaran Matematika bagi siswa-siswi kelas IX <strong>SMP Negeri 2 Brebes</strong>. Akses materi terstruktur, latihan soal, video pembahasan, dan evaluasi belajar kapan saja dan di mana saja.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-chip"><strong>∑</strong> Materi Terstruktur</div>
+          <div class="stat-chip"><strong>Δ</strong> Latihan Interaktif</div>
+          <div class="stat-chip"><strong>π</strong> Ramah Mobile & PC</div>
+        </div>
+      </div>
+
+      <!-- Teacher Card -->
+      <div class="teacher-card">
+        <div class="teacher-photo-wrap">
+          <img 
+            src="https://drive.google.com/thumbnail?id=17KWHB4IjbfAMOKxl-Pff1S6RqfNZecs4&sz=w600" 
+            alt="Foto Guru Wachidin" 
+            class="teacher-photo"
+            onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=17KWHB4IjbfAMOKxl-Pff1S6RqfNZecs4';"
+          >
+        </div>
+        <h3 class="teacher-name">Wachidin</h3>
+        <p class="teacher-role">Guru Matematika Kelas IX</p>
+        <span class="teacher-school">SMP Negeri 2 Brebes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave Transition -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,32 C360,88 1080,-16 1440,42 L1440,80 L0,80 Z" fill="#F0F9FF"></path>
+    </svg>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- Pengantar Selamat Datang -->
+    <section class="welcome-box">
+      <div class="welcome-icon-box">f(x)</div>
+      <div>
+        <h3>Pengantar Selamat Datang</h3>
+        <p>
+          Assalamu'alaikum warahmatullahi wabarakatuh, salam sejahtera untuk seluruh siswa-siswi kelas IX <strong>SMP Negeri 2 Brebes</strong>. Selamat datang di portal media pembelajaran Matematika yang dirancang khusus untuk membantu kalian memahami konsep, mengasah logika berpikir kritis, dan siap menghadapi setiap evaluasi pembelajaran.
+        </p>
+        <p>
+          Manfaatkan setiap halaman pada Google Sites ini secara bertahap. Jangan ragu untuk mengulang materi jika ada konsep yang belum dipahami, dan selalu diskusikan bersama di kelas apabila menemukan kesulitan.
+        </p>
+        <div class="welcome-quote">
+          "Matematika bukan sekadar menghafal rumus, melainkan melatih cara berpikir yang runtut, logis, dan penuh ketelitian." — Wachidin
+        </div>
+      </div>
+    </section>
+
+    <!-- Tata Cara Penggunaan Portal -->
+    <section>
+      <div class="section-header">
+        <span class="section-tag">Panduan Siswa</span>
+        <h2 class="section-title">Tata Cara Penggunaan Portal Pembelajaran</h2>
+        <p class="section-subtitle">
+          Ikuti 4 langkah mudah berikut agar proses belajar Matematika Kelas IX di portal ini berjalan efektif dan terarah.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Pilih Menu Materi</h4>
+          <p>Gunakan bilah navigasi (menu di bagian atas halaman Google Sites) untuk memilih bab atau topik Matematika Kelas IX yang sedang dipelajari.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Pahami Konsep & Video</h4>
+          <p>Baca ringkasan materi, perhatikan contoh soal langkah demi langkah, serta simak video pembelajaran yang telah disematkan pada setiap bab.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Kerjakan Latihan & LKPD</h4>
+          <p>Uji pemahamanmu melalui kuis interaktif atau Lembar Kerja Peserta Didik (LKPD). Kerjakan secara mandiri dan teliti pada buku catatan Matematika.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>Evaluasi & Refleksi</h4>
+          <p>Selesaikan tugas atau evaluasi tepat waktu. Catat bagian yang masih dirasa sulit untuk kita bahas bersama saat pembelajaran tatap muka di kelas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formula Inspiration Strip -->
+    <section class="formula-strip">
+      <div class="formula-item">
+        <div class="formula-math">aⁿ × aᵐ = aⁿ⁺ᵐ</div>
+        <div class="formula-label">Perpangkatan</div>
+      </div>
+      <div class="formula-item">
+        <div class="formula-math">ax² + bx + c = 0</div>
+        <div class="formula-label">Persamaan Kuadrat</div>
+      </div>
+      <div class="formula-item">
+        <div class="formula-math">V = π r² t</div>
+        <div class="formula-label">Bangun Ruang Sisi Lengkung</div>
+      </div>
+      <div class="formula-item">
+        <div class="formula-math">a² + b² = c²</div>
+        <div class="formula-label">Teorema Pythagoras</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 <strong>Media Pembelajaran Matematika Kelas IX</strong> — SMP Negeri 2 Brebes</p>
+    <p>Disusun oleh: <strong>Wachidin</strong> • Guru Matematika</p>
+  </footer>
+
+</body>
+</html>
